@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mudit Billore — AI Engineer, Full-Stack Architect & RPA Drone Pilot</title>
+
+  <!-- Luxury Editorial & Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js WebGL Engine -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070709',
+            surface: '#0C0D12',
+            gold: '#D4AF37',
+            goldLight: '#E5C158',
+            platinum: '#E8EAED',
+            ivory: '#F5F4F0',
+            mutedSlate: '#9499A3',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #070709;
+      color: #F5F4F0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Full-viewport fixed WebGL 3D canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: auto;
+    }
+
+    /* Luxury editorial vignette & warm gold ambient aura */
+    .editorial-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 75% 32%, rgba(212, 175, 55, 0.08), transparent 46%),
+        radial-gradient(circle at 18% 78%, rgba(232, 234, 237, 0.04), transparent 50%),
+        linear-gradient(180deg, rgba(7, 7, 9, 0.38) 0%, rgba(7, 7, 9, 0.76) 55%, rgba(7, 7, 9, 0.94) 100%);
+    }
+
+    /* Subtle architectural hairline grid */
+    .architectural-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 72px 72px;
+    }
+
+    /* Architectural glass surface with gold hairline accents */
+    .exec-card {
+      background: linear-gradient(160deg, rgba(16, 17, 23, 0.78) 0%, rgba(10, 11, 15, 0.86) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    .exec-card:hover {
+      border-color: rgba(212, 175, 55, 0.38);
+      box-shadow: 0 28px 70px -18px rgba(212, 175, 55, 0.12);
+    }
+
+    /* Gold shimmer text highlight */
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F5E6B3 0%, #D4AF37 48%, #B89028 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Subtle gold pulse indicator */
+    @keyframes goldPulse {
+      0% { transform: scale(0.95); opacity: 0.85; }
+      70% { transform: scale(1.85); opacity: 0; }
+      100% { transform: scale(1.85); opacity: 0; }
+    }
+
+    .availability-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background-color: #D4AF37;
+      animation: goldPulse 2.6s infinite;
+    }
+
+    /* Smooth section entrance animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Refined scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070709;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #23252E;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D4AF37;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#D4AF37]/25 selection:text-[#F5E6B3]">
+  <!-- Interactive 3D Architectural WebGL Canvas -->
+  <canvas id="bg-canvas" aria-label="Interactive 3D Architectural Sculpture"></canvas>
+  <div class="architectural-grid"></div>
+  <div class="editorial-vignette"></div>
+
+  <!-- Executive Notification Toast -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 rounded-xl border border-[#D4AF37]/40 bg-[#0C0D12]/95 px-4 py-3 text-xs font-medium text-[#F5F4F0] shadow-2xl backdrop-blur-xl"
+  >
+    <span class="h-2 w-2 rounded-full bg-[#D4AF37]"></span>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- Minimalist Sticky Glass Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-40 border-b border-white/[0.07] bg-[#070709]/75 backdrop-blur-2xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <!-- Monogram Identity -->
+      <a href="#top" class="group flex items-center gap-3">
+        <span class="font-serif text-2xl font-bold tracking-tight text-[#F5F4F0] transition group-hover:text-[#E5C158]">
+          MB<span class="text-[#D4AF37]">.</span>
+        </span>
+        <span class="hidden h-4 w-px bg-white/15 sm:inline-block"></span>
+        <span class="hidden font-mono text-[11px] uppercase tracking-[0.22em] text-[#9499A3] sm:inline-block">
+          Mudit Billore
+        </span>
+      </a>
+
+      <!-- Clean Editorial Anchors -->
+      <nav class="hidden items-center gap-8 text-xs font-medium tracking-wide text-[#9499A3] md:flex">
+        <a href="#work" class="transition hover:text-[#F5F4F0]">Selected Work</a>
+        <a href="#capabilities" class="transition hover:text-[#F5F4F0]">Capabilities</a>
+        <a href="#credentials" class="transition hover:text-[#F5F4F0]">Credentials</a>
+        <a href="#contact" class="transition hover:text-[#F5F4F0]">Contact</a>
+      </nav>
+
+      <!-- Recruiter Quick Actions -->
+      <div class="flex items-center gap-2.5">
+        <button
+          type="button"
+          onclick="copyText('muditbillore@gmail.com', 'Email copied: muditbillore@gmail.com')"
+          class="hidden items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-[11px] text-[#E8EAED] transition hover:border-[#D4AF37]/45 hover:text-[#E5C158] sm:inline-flex"
+          title="Copy email address"
+        >
+          <span>Copy Email</span>
+        </button>
+
+        <a
+          href="#contact"
+          class="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-[#E5C158] to-[#C89F2D] px-4 py-2 text-xs font-semibold text-[#070709] shadow-lg shadow-[#D4AF37]/15 transition hover:brightness-110"
+        >
+          <span>Schedule / Contact</span>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          aria-label="Toggle Navigation"
+          class="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-[#E8EAED] md:hidden"
+        >
+          <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden border-t border-white/[0.07] bg-[#070709]/95 px-6 py-4 md:hidden">
+      <div class="flex flex-col space-y-3 text-sm text-[#E8EAED]">
+        <a href="#work" class="mobile-nav-link py-1 hover:text-[#E5C158]">Selected Work</a>
+        <a href="#capabilities" class="mobile-nav-link py-1 hover:text-[#E5C158]">Capabilities</a>
+        <a href="#credentials" class="mobile-nav-link py-1 hover:text-[#E5C158]">Credentials</a>
+        <a href="#contact" class="mobile-nav-link py-1 hover:text-[#E5C158]">Contact</a>
+        <button
+          type="button"
+          onclick="copyText('muditbillore@gmail.com', 'Email copied: muditbillore@gmail.com')"
+          class="w-fit pt-1 font-mono text-xs text-[#D4AF37]"
+        >
+          Copy Email: muditbillore@gmail.com
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Minimalist Floating 3D Camera Perspective HUD Pill -->
+  <div
+    class="fixed bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[#D4AF37]/25 bg-[#0A0B0E]/85 p-1.5 shadow-2xl backdrop-blur-xl"
+    role="toolbar"
+    aria-label="3D Camera Perspective Controls"
+  >
+    <span class="hidden pl-3 pr-2 font-mono text-[10px] uppercase tracking-widest text-[#9499A3] sm:inline">
+      3D View
+    </span>
+    <button
+      type="button"
+      data-view="overview"
+      class="camera-view-btn active rounded-full bg-[#D4AF37] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#070709] transition"
+    >
+      Overview
+    </button>
+    <button
+      type="button"
+      data-view="architecture"
+      class="camera-view-btn rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#9499A3] transition hover:text-[#F5F4F0]"
+    >
+      Architecture
+    </button>
+    <button
+      type="button"
+      data-view="telemetry"
+      class="camera-view-btn rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#9499A3] transition hover:text-[#F5F4F0]"
+    >
+      Telemetry
+    </button>
+    <div class="mx-1 h-4 w-px bg-white/10"></div>
+    <button
+      type="button"
+      id="motion-toggle-btn"
+      aria-label="Pause or resume 3D motion"
+      class="rounded-full px-3 py-1.5 font-mono text-[11px] text-[#E8EAED] transition hover:bg-white/[0.06] hover:text-[#E5C158]"
+    >
+      Pause
+    </button>
+  </div>
+
+  <!-- Main Editorial Content Layer -->
+  <main id="top" class="relative z-10">
+    <!-- 1. HERO SECTION -->
+    <section
+      data-section="hero"
+      class="mx-auto flex min-h-screen max-w-7xl flex-col justify-center px-4 pt-28 pb-20 sm:px-6 lg:px-8"
+    >
+      <div class="max-w-3xl">
+        <!-- Availability Pill -->
+        <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-[#D4AF37]/30 bg-[#0C0D12]/80 px-4 py-1.5 backdrop-blur-md">
+          <span class="availability-dot relative inline-block h-2 w-2 rounded-full bg-[#D4AF37]"></span>
+          <span class="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#E5C158]">
+            Available for AI Engineering & Full-Stack Roles • B.Tech CSE '27
+          </span>
+        </div>
+
+        <!-- Editorial Serif + Sans Headline -->
+        <h1 class="font-serif text-4xl font-semibold leading-[1.08] tracking-tight text-[#F5F4F0] sm:text-6xl lg:text-[4.25rem]">
+          Mudit Billore <span class="font-normal text-[#9499A3]">—</span>
+          <span class="block italic gold-gradient-text">
+            Engineering Intelligent Systems
+          </span>
+          <span class="mt-1 block font-sans text-2xl font-light tracking-tight text-[#E8EAED] sm:text-3xl lg:text-4xl">
+            from Edge Vision to Multi-LLM Architecture.
+          </span>
+        </h1>
+
+        <!-- Concise Executive Pitch -->
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-[#9499A3] sm:text-lg">
+          Computer Science Engineering undergraduate combining production-grade computer vision
+          (<span class="font-medium text-[#F5F4F0]">99.1% Top-1 classification accuracy</span>), modular full-stack multi-LLM orchestration,
+          and licensed <span class="font-medium text-[#F5F4F0]">Remote Piloted Aircraft (RPA) drone operations</span> to build dependable real-world AI systems.
+        </p>
+
+        <!-- Primary & Secondary Executive CTAs + Direct Profile Links -->
+        <div class="mt-9 flex flex-wrap items-center gap-4">
+          <a
+            href="#work"
+            class="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-[#E5C158] to-[#C89F2D] px-6 py-3.5 text-sm font-semibold text-[#070709] shadow-xl shadow-[#D4AF37]/15 transition hover:brightness-110"
+          >
+            <span>Explore Selected Work</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0C0D12]/80 px-6 py-3.5 text-sm font-medium text-[#F5F4F0] backdrop-blur-md transition hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+          >
+            <span>Recruiter Brief / Contact</span>
+          </a>
+
+          <div class="flex items-center gap-2 pl-1">
+            <a
+              href="https://www.linkedin.com/in/mudit-billore-76a31321a"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-3 text-xs font-medium text-[#E8EAED] transition hover:border-[#D4AF37]/45 hover:text-[#E5C158]"
+            >
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+
+            <a
+              href="https://github.com/muditbillore-prog"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Profile"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.02] px-3.5 py-3 text-xs font-medium text-[#E8EAED] transition hover:border-[#D4AF37]/45 hover:text-[#E5C158]"
+            >
+              <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. EXECUTIVE PROOF / RECRUITER AT-A-GLANCE STRIP -->
+    <section data-section="metrics" class="reveal mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="mb-6 flex items-center justify-between border-b border-white/[0.08] pb-3">
+        <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D4AF37]">
+          01 / Executive Summary & Key Benchmarks
+        </span>
+        <span class="hidden font-mono text-[11px] text-[#9499A3] sm:inline">
+          Verified Academic & Engineering Metrics
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <!-- Metric 1 -->
+        <div class="exec-card rounded-2xl p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#9499A3]">CropAI Benchmark</div>
+          <div class="mt-2 font-serif text-4xl font-bold text-[#F5F4F0]">
+            99.1<span class="text-[#D4AF37]">%</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            Top-1 classification accuracy across 33 distinct rice varieties on an independent test dataset.
+          </p>
+        </div>
+
+        <!-- Metric 2 -->
+        <div class="exec-card rounded-2xl p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#9499A3]">JARVIS Architecture</div>
+          <div class="mt-2 font-serif text-4xl font-bold text-[#F5F4F0]">
+            4<span class="text-[#D4AF37]">+</span> LLMs
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            Unified multi-provider AI routing layer spanning OpenAI, Gemini, Claude, and local Ollama.
+          </p>
+        </div>
+
+        <!-- Metric 3 -->
+        <div class="exec-card rounded-2xl p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#9499A3]">Aviation Credential</div>
+          <div class="mt-2 font-serif text-3xl font-bold text-[#F5F4F0]">
+            RPA <span class="text-[#D4AF37]">NTC</span>
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            Certified Remote Piloted Aircraft (RPA) Drone Pilot with hands-on flight operations experience.
+          </p>
+        </div>
+
+        <!-- Metric 4 -->
+        <div class="exec-card rounded-2xl p-6">
+          <div class="font-mono text-[11px] uppercase tracking-wider text-[#9499A3]">Academic Track</div>
+          <div class="mt-2 font-serif text-3xl font-bold text-[#F5F4F0]">
+            2023<span class="text-[#D4AF37]">–</span>2027
+          </div>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            B.Tech in Computer Science Engineering — Shri Aurobindo Institute of Technology, Indore.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SELECTED ENGINEERING CASE STUDIES -->
+    <section id="work" data-section="work" class="reveal mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mb-12 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D4AF37]">
+            02 / Selected Engineering Case Studies
+          </span>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-[#F5F4F0] sm:text-5xl">
+            Production Systems & Research
+          </h2>
+        </div>
+        <p class="max-w-md text-xs leading-relaxed text-[#9499A3] sm:text-sm">
+          Select any dossier below to inspect the business problem, system architecture, engineering trade-offs, and measurable outcomes.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-7 lg:grid-cols-3">
+        <!-- Case Study 01: CropAI -->
+        <article
+          onclick="openCaseStudy('cropai')"
+          class="exec-card tilt-card group flex cursor-pointer flex-col justify-between rounded-2xl p-7"
+        >
+          <div>
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+              <span class="font-mono text-xs font-semibold text-[#D4AF37]">01 / COMPUTER VISION</span>
+              <span class="rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#E5C158]">
+                99.1% TOP-1
+              </span>
+            </div>
+
+            <h3 class="mt-5 font-serif text-2xl font-semibold leading-snug text-[#F5F4F0] transition group-hover:text-[#E5C158]">
+              CropAI — AI-Based Crop Identification & Farm Health Analysis
+            </h3>
+
+            <p class="mt-3 text-sm leading-relaxed text-[#9499A3]">
+              End-to-end agricultural computer vision platform built on YOLO and PyTorch to classify 33 rice varieties and deliver real-time image/video diagnostics through an interactive Streamlit dashboard.
+            </p>
+
+            <!-- Key Highlights -->
+            <ul class="mt-5 space-y-2 border-t border-white/[0.06] pt-4 text-xs text-[#E8EAED]">
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]"></span>
+                <span>99.1% Top-1 accuracy verified on an independent test dataset across 33 categories.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]"></span>
+                <span>Live image & video inference pipeline with Top-5 confidence breakdown and Pandas reporting.</span>
+              </li>
+            </ul>
+
+            <!-- Stack Tags -->
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">Python</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">YOLO</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">PyTorch</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">OpenCV</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">Streamlit</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">Pandas</span>
+            </div>
+          </div>
+
+          <div class="mt-7 flex items-center justify-between border-t border-white/[0.08] pt-4 font-mono text-xs text-[#E5C158]">
+            <span>Open Executive Case Study</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </article>
+
+        <!-- Case Study 02: JARVIS -->
+        <article
+          onclick="openCaseStudy('jarvis')"
+          class="exec-card tilt-card group flex cursor-pointer flex-col justify-between rounded-2xl p-7"
+        >
+          <div>
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+              <span class="font-mono text-xs font-semibold text-[#D4AF37]">02 / FULL-STACK AI</span>
+              <span class="rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-0.5 font-mono text-[11px] text-[#E8EAED]">
+                MULTI-LLM
+              </span>
+            </div>
+
+            <h3 class="mt-5 font-serif text-2xl font-semibold leading-snug text-[#F5F4F0] transition group-hover:text-[#E5C158]">
+              JARVIS — Multi-LLM Personal AI Assistant
+            </h3>
+
+            <p class="mt-3 text-sm leading-relaxed text-[#9499A3]">
+              Modular full-stack personal assistant designed for intelligent reasoning, developer productivity, and task automation with seamless provider switching across cloud and local LLMs.
+            </p>
+
+            <!-- Key Highlights -->
+            <ul class="mt-5 space-y-2 border-t border-white/[0.06] pt-4 text-xs text-[#E8EAED]">
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]"></span>
+                <span>Unified AI abstraction supporting OpenAI, Gemini, Claude, and local Ollama models.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]"></span>
+                <span>FastAPI + Pydantic REST backend paired with React, TypeScript & SQLite state persistence.</span>
+              </li>
+            </ul>
+
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">FastAPI</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">Pydantic</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">React</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">TypeScript</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">Tailwind</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">SQLite</span>
+            </div>
+          </div>
+
+          <div class="mt-7 flex items-center justify-between border-t border-white/[0.08] pt-4 font-mono text-xs text-[#E5C158]">
+            <span>Open Executive Case Study</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </article>
+
+        <!-- Case Study 03: Aerial Surveillance -->
+        <article
+          onclick="openCaseStudy('aerial')"
+          class="exec-card tilt-card group flex cursor-pointer flex-col justify-between rounded-2xl p-7"
+        >
+          <div>
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+              <span class="font-mono text-xs font-semibold text-[#D4AF37]">03 / AERIAL PERCEPTION</span>
+              <span class="rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-2.5 py-0.5 font-mono text-[11px] text-[#E5C158]">
+                UAV VISION
+              </span>
+            </div>
+
+            <h3 class="mt-5 font-serif text-2xl font-semibold leading-snug text-[#F5F4F0] transition group-hover:text-[#E5C158]">
+              Aerial Surveillance & Autonomous Drone Perception
+            </h3>
+
+            <p class="mt-3 text-sm leading-relaxed text-[#9499A3]">
+              Applied computer vision research investigating real-time moving target tracking, obstacle classification, and autonomous navigation from drone-captured aerial video streams.
+            </p>
+
+            <!-- Key Highlights -->
+            <ul class="mt-5 space-y-2 border-t border-white/[0.06] pt-4 text-xs text-[#E8EAED]">
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]"></span>
+                <span>Deep learning object detection and multi-frame tracking tailored for oblique aerial feeds.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]"></span>
+                <span>Informed by certified RPA Drone Pilot training and live field flight operations internship.</span>
+              </li>
+            </ul>
+
+            <div class="mt-5 flex flex-wrap gap-1.5">
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">Deep Learning</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">Object Tracking</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">Computer Vision</span>
+              <span class="rounded-md border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-[#E8EAED]">RPA Flight Ops</span>
+            </div>
+          </div>
+
+          <div class="mt-7 flex items-center justify-between border-t border-white/[0.08] pt-4 font-mono text-xs text-[#E5C158]">
+            <span>Open Executive Case Study</span>
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. TECHNICAL CAPABILITIES MATRIX -->
+    <section id="capabilities" data-section="capabilities" class="reveal mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mb-12 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D4AF37]">
+            03 / Technical Architecture & Stack
+          </span>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-[#F5F4F0] sm:text-5xl">
+            Core Engineering Capabilities
+          </h2>
+        </div>
+        <p class="max-w-md text-xs leading-relaxed text-[#9499A3] sm:text-sm">
+          Structured across data systems, agentic LLM orchestration, full-stack web engineering, and edge perception.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <!-- Domain 1 -->
+        <div class="exec-card rounded-2xl p-7">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-semibold text-[#F5F4F0]">Core Languages & Data</h3>
+            <span class="font-mono text-xs text-[#D4AF37]">01</span>
+          </div>
+          <p class="mt-2 text-xs text-[#9499A3]">
+            Foundational programming, relational schema design, and structured data analysis.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Python</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">MySQL</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">SQLite</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">DBMS</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Pandas</span>
+          </div>
+        </div>
+
+        <!-- Domain 2 -->
+        <div class="exec-card rounded-2xl p-7">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-semibold text-[#F5F4F0]">Generative & Agentic AI</h3>
+            <span class="font-mono text-xs text-[#D4AF37]">02</span>
+          </div>
+          <p class="mt-2 text-xs text-[#9499A3]">
+            Multi-step reasoning workflows, retrieval-augmented generation, and semantic search.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-3.5 py-2 font-mono text-xs text-[#E5C158]">LLMs</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Prompt Engineering</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Agentic AI</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">LangChain</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">LangGraph</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">RAG</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Embeddings</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Vector Databases</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">NLP</span>
+          </div>
+        </div>
+
+        <!-- Domain 3 -->
+        <div class="exec-card rounded-2xl p-7">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-semibold text-[#F5F4F0]">Full-Stack & Inference</h3>
+            <span class="font-mono text-xs text-[#D4AF37]">03</span>
+          </div>
+          <p class="mt-2 text-xs text-[#9499A3]">
+            Type-safe backend APIs, modern client interfaces, and interactive ML model serving.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">FastAPI</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Pydantic</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">React</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">TypeScript</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Tailwind CSS</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">REST APIs</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Streamlit</span>
+          </div>
+        </div>
+
+        <!-- Domain 4 -->
+        <div class="exec-card rounded-2xl p-7">
+          <div class="flex items-center justify-between">
+            <h3 class="font-serif text-2xl font-semibold text-[#F5F4F0]">Vision & Hardware Systems</h3>
+            <span class="font-mono text-xs text-[#D4AF37]">04</span>
+          </div>
+          <p class="mt-2 text-xs text-[#9499A3]">
+            Real-time object detection, audio processing, and licensed unmanned aerial operations.
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <span class="rounded-lg border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-3.5 py-2 font-mono text-xs text-[#E5C158]">YOLO</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">PyTorch</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">OpenCV</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">Speech Recognition</span>
+            <span class="rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-[#E8EAED]">RPA Drone Operations</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. VERIFIED CREDENTIALS & ACADEMIC FOUNDATION -->
+    <section id="credentials" data-section="credentials" class="reveal mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+      <div class="mb-12 flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-end">
+        <div>
+          <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D4AF37]">
+            04 / Verified Credentials & Education
+          </span>
+          <h2 class="mt-2 font-serif text-3xl font-semibold text-[#F5F4F0] sm:text-5xl">
+            Academic & Industry Qualifications
+          </h2>
+        </div>
+        <p class="font-mono text-xs text-[#9499A3]">Indore, Madhya Pradesh, India</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Credential 1: Education -->
+        <div class="exec-card rounded-2xl p-6">
+          <span class="inline-block rounded-md border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#E5C158]">
+            2023 – 2027 • Degree
+          </span>
+          <h3 class="mt-4 font-serif text-xl font-semibold text-[#F5F4F0]">
+            Bachelor of Technology — Computer Science Engineering
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            Shri Aurobindo Institute of Information Technology (SAIT), Indore. Focus on AI/ML, DBMS, and software systems.
+          </p>
+        </div>
+
+        <!-- Credential 2: Oracle -->
+        <div class="exec-card rounded-2xl p-6">
+          <span class="inline-block rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#E8EAED]">
+            Oracle Certified
+          </span>
+          <h3 class="mt-4 font-serif text-xl font-semibold text-[#F5F4F0]">
+            Oracle Certified Foundations Associate — Agentic AI
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            Validated architectural foundations in autonomous AI agents, tool-use pipelines, and LLM orchestration.
+          </p>
+        </div>
+
+        <!-- Credential 3: RPA Drone Pilot -->
+        <div class="exec-card rounded-2xl p-6">
+          <span class="inline-block rounded-md border border-[#D4AF37]/35 bg-[#D4AF37]/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#E5C158]">
+            National Trade Certificate
+          </span>
+          <h3 class="mt-4 font-serif text-xl font-semibold text-[#F5F4F0]">
+            Remote Piloted Aircraft (RPA) Drone Pilot & Operations
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            Certified RPA Drone Pilot with hands-on internship experience in flight operations, safety protocols, and aerial telemetry.
+          </p>
+        </div>
+
+        <!-- Credential 4: Cisco -->
+        <div class="exec-card rounded-2xl p-6">
+          <span class="inline-block rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#E8EAED]">
+            Cisco Networking Academy
+          </span>
+          <h3 class="mt-4 font-serif text-xl font-semibold text-[#F5F4F0]">
+            Python Essentials 1
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            Structured Python programming, algorithmic problem-solving, data structures, and clean modular design.
+          </p>
+        </div>
+
+        <!-- Credential 5: Red Hat -->
+        <div class="exec-card rounded-2xl p-6">
+          <span class="inline-block rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#E8EAED]">
+            Red Hat Training
+          </span>
+          <h3 class="mt-4 font-serif text-xl font-semibold text-[#F5F4F0]">
+            Python Programming with Red Hat
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            Certificate of Attendance covering applied Python scripting, automation workflows, and enterprise Linux environments.
+          </p>
+        </div>
+
+        <!-- Credential 6: Hackathons -->
+        <div class="exec-card rounded-2xl p-6">
+          <span class="inline-block rounded-md border border-white/15 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-[#E8EAED]">
+            Leadership & Innovation
+          </span>
+          <h3 class="mt-4 font-serif text-xl font-semibold text-[#F5F4F0]">
+            Hackathons & Science Exhibitions
+          </h3>
+          <p class="mt-2 text-xs leading-relaxed text-[#9499A3]">
+            Built rapid AI prototypes in collegiate hackathons and led technical demonstrations in live drone operations.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EXECUTIVE CONTACT & RECRUITER ACTION FOOTER -->
+    <section id="contact" data-section="contact" class="reveal mx-auto max-w-7xl px-4 pt-16 pb-28 sm:px-6 lg:px-8">
+      <div class="exec-card rounded-3xl border border-[#D4AF37]/25 p-7 sm:p-11 lg:p-14">
+        <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          <!-- Direct Contact Column -->
+          <div class="lg:col-span-6">
+            <span class="font-mono text-[11px] uppercase tracking-[0.22em] text-[#D4AF37]">
+              05 / Executive Contact
+            </span>
+            <h2 class="mt-3 font-serif text-3xl font-semibold text-[#F5F4F0] sm:text-5xl">
+              Initiate a Conversation
+            </h2>
+            <p class="mt-4 text-sm leading-relaxed text-[#9499A3] sm:text-base">
+              Available for AI/ML engineering internships, full-stack AI development roles, and applied computer vision opportunities. Reach out directly or dispatch an inquiry using the recruiter brief composer.
+            </p>
+
+            <div class="mt-8 space-y-3.5">
+              <!-- Email Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#070709]/80 px-4 py-3.5">
+                <div>
+                  <span class="block font-mono text-[10px] uppercase tracking-widest text-[#9499A3]">Direct Email</span>
+                  <a href="mailto:muditbillore@gmail.com" class="text-sm font-medium text-[#E5C158] hover:underline">
+                    muditbillore@gmail.com
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyText('muditbillore@gmail.com', 'Copied email: muditbillore@gmail.com')"
+                  class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-[#E8EAED] transition hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <!-- Phone Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#070709]/80 px-4 py-3.5">
+                <div>
+                  <span class="block font-mono text-[10px] uppercase tracking-widest text-[#9499A3]">Telephone</span>
+                  <a href="tel:+918989108290" class="text-sm font-medium text-[#F5F4F0] hover:text-[#E5C158]">
+                    +91 8989108290
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onclick="copyText('+91 8989108290', 'Copied phone number: +91 8989108290')"
+                  class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-[#E8EAED] transition hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+                >
+                  Copy
+                </button>
+              </div>
+
+              <!-- LinkedIn, GitHub & Location Grid -->
+              <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                <a
+                  href="https://www.linkedin.com/in/mudit-billore-76a31321a"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-xl border border-white/[0.08] bg-[#070709]/80 px-4 py-3 transition hover:border-[#D4AF37]/45"
+                >
+                  <span class="block font-mono text-[10px] uppercase tracking-widest text-[#9499A3]">LinkedIn</span>
+                  <span class="mt-0.5 block text-xs font-medium text-[#E5C158]">mudit-billore ↗</span>
+                </a>
+                <a
+                  href="https://github.com/muditbillore-prog"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-xl border border-white/[0.08] bg-[#070709]/80 px-4 py-3 transition hover:border-[#D4AF37]/45"
+                >
+                  <span class="block font-mono text-[10px] uppercase tracking-widest text-[#9499A3]">GitHub</span>
+                  <span class="mt-0.5 block text-xs font-medium text-[#E8EAED]">muditbillore-prog ↗</span>
+                </a>
+                <div class="rounded-xl border border-white/[0.08] bg-[#070709]/80 px-4 py-3">
+                  <span class="block font-mono text-[10px] uppercase tracking-widest text-[#9499A3]">Location</span>
+                  <span class="mt-0.5 block text-xs font-medium text-[#F5F4F0]">Indore, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recruiter Inquiry Composer -->
+          <div class="lg:col-span-6">
+            <form id="recruiter-form" class="rounded-2xl border border-white/[0.08] bg-[#070709]/85 p-6 sm:p-7">
+              <div class="mb-5 flex items-center justify-between border-b border-white/[0.07] pb-3">
+                <span class="font-mono text-[11px] uppercase tracking-widest text-[#D4AF37]">
+                  Recruiter Message / Inquiry
+                </span>
+                <span class="font-mono text-[10px] text-[#9499A3]">Instant Dispatch</span>
+              </div>
+
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="recruiter-name" class="block font-mono text-[11px] text-[#9499A3]">Your Name</label>
+                    <input
+                      id="recruiter-name"
+                      type="text"
+                      required
+                      placeholder="e.g. Riya Verma"
+                      class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0C0D12] px-3.5 py-2.5 text-sm text-[#F5F4F0] placeholder-[#9499A3]/50 focus:border-[#D4AF37] focus:outline-none"
+                    />
+                  </div>
+                  <div>
+                    <label for="recruiter-org" class="block font-mono text-[11px] text-[#9499A3]">Company / Team</label>
+                    <input
+                      id="recruiter-org"
+                      type="text"
+                      placeholder="e.g. Engineering Talent"
+                      class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0C0D12] px-3.5 py-2.5 text-sm text-[#F5F4F0] placeholder-[#9499A3]/50 focus:border-[#D4AF37] focus:outline-none"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="recruiter-role" class="block font-mono text-[11px] text-[#9499A3]">Opportunity / Role</label>
+                  <input
+                    id="recruiter-role"
+                    type="text"
+                    required
+                    placeholder="e.g. AI Engineering Intern / Full-Stack AI Developer"
+                    class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0C0D12] px-3.5 py-2.5 text-sm text-[#F5F4F0] placeholder-[#9499A3]/50 focus:border-[#D4AF37] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label for="recruiter-notes" class="block font-mono text-[11px] text-[#9499A3]">Brief Note</label>
+                  <textarea
+                    id="recruiter-notes"
+                    rows="3"
+                    required
+                    placeholder="Hi Mudit, we reviewed your CropAI and JARVIS work and would like to schedule an introductory discussion..."
+                    class="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0C0D12] px-3.5 py-2.5 text-sm text-[#F5F4F0] placeholder-[#9499A3]/50 focus:border-[#D4AF37] focus:outline-none"
+                  ></textarea>
+                </div>
+
+                <div class="flex flex-col gap-2.5 pt-1 sm:flex-row">
+                  <button
+                    type="submit"
+                    class="flex-1 rounded-xl bg-gradient-to-r from-[#E5C158] to-[#C89F2D] px-5 py-3 text-xs font-semibold text-[#070709] shadow-lg shadow-[#D4AF37]/15 transition hover:brightness-110"
+                  >
+                    Open Pre-Formatted Email
+                  </button>
+                  <button
+                    type="button"
+                    id="copy-brief-btn"
+                    class="rounded-xl border border-white/15 bg-white/[0.03] px-4 py-3 font-mono text-xs text-[#E8EAED] transition hover:border-[#D4AF37]/45 hover:text-[#E5C158]"
+                  >
+                    Copy Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Minimal Architectural Footer -->
+      <footer class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/[0.07] pt-6 text-xs text-[#9499A3] sm:flex-row">
+        <p>© <span id="year"></span> Mudit Billore. Crafted with precision Three.js architecture.</p>
+        <p class="font-mono text-[11px]">B.Tech CSE '27 • SAIT Indore • RPA Drone Pilot</p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- EXECUTIVE CASE STUDY MODAL -->
+  <div
+    id="case-study-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cs-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-[#070709]/85 p-4 backdrop-blur-xl"
+  >
+    <div class="exec-card relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#D4AF37]/35 p-6 sm:p-9">
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-5">
+        <div>
+          <span id="cs-index" class="font-mono text-[11px] uppercase tracking-[0.2em] text-[#D4AF37]">
+            CASE STUDY 01
+          </span>
+          <h3 id="cs-title" class="mt-1.5 font-serif text-2xl font-semibold text-[#F5F4F0] sm:text-3xl">
+            Project Title
+          </h3>
+          <p id="cs-role" class="mt-1 font-mono text-xs text-[#9499A3]">Role & Domain</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCaseStudy()"
+          aria-label="Close Case Study"
+          class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-sm text-[#E8EAED] transition hover:border-[#D4AF37] hover:text-[#E5C158]"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Structured 4-Part Recruiter Breakdown -->
+      <div class="mt-6 grid grid-cols-1 gap-5 text-sm sm:grid-cols-2">
+        <div class="rounded-2xl border border-white/[0.07] bg-[#070709]/70 p-5">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#D4AF37]">01 / Business Problem</span>
+          <p id="cs-problem" class="mt-2 leading-relaxed text-[#E8EAED]"></p>
+        </div>
+
+        <div class="rounded-2xl border border-white/[0.07] bg-[#070709]/70 p-5">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#D4AF37]">02 / System Architecture</span>
+          <p id="cs-architecture" class="mt-2 leading-relaxed text-[#E8EAED]"></p>
+        </div>
+
+        <div class="rounded-2xl border border-white/[0.07] bg-[#070709]/70 p-5">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#D4AF37]">03 / Key Engineering Decisions</span>
+          <ul id="cs-decisions" class="mt-2 space-y-2 text-xs leading-relaxed text-[#E8EAED]"></ul>
+        </div>
+
+        <div class="rounded-2xl border border-[#D4AF37]/25 bg-[#D4AF37]/[0.06] p-5">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#E5C158]">04 / Measurable Outcome</span>
+          <p id="cs-outcome" class="mt-2 leading-relaxed text-[#F5F4F0]"></p>
+        </div>
+      </div>
+
+      <!-- Tech Stack & Footer Actions -->
+      <div class="mt-6 border-t border-white/[0.08] pt-5">
+        <span class="font-mono text-[10px] uppercase tracking-widest text-[#9499A3]">Technology Stack</span>
+        <div id="cs-stack" class="mt-2.5 flex flex-wrap gap-2"></div>
+
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <a
+            href="https://github.com/muditbillore-prog"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 rounded-xl border border-[#D4AF37]/40 bg-[#D4AF37]/10 px-4 py-2.5 font-mono text-xs font-medium text-[#E5C158] transition hover:bg-[#D4AF37]/20"
+          >
+            <span>Explore Repositories on GitHub ↗</span>
+          </a>
+          <button
+            type="button"
+            onclick="closeCaseStudy()"
+            class="rounded-xl bg-white/[0.08] px-5 py-2.5 text-xs font-semibold text-[#F5F4F0] transition hover:bg-white/[0.14]"
+          >
+            Done Reading
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script & Precision Three.js Architectural Scene -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // =========================================================================
+    // 1. EXECUTIVE CASE STUDY DATA & MODAL CONTROLS
+    // =========================================================================
+    const caseStudies = {
+      cropai: {
+        index: 'CASE STUDY 01 // COMPUTER VISION & ML PIPELINE',
+        title: 'CropAI — AI-Based Crop Identification & Farm Health Analysis',
+        role: 'Lead ML & Application Developer • Python, YOLO, PyTorch, OpenCV, Streamlit, Pandas',
+        problem:
+          'Accurate identification across dozens of visually similar rice cultivars is error-prone in manual agricultural inspection, delaying timely crop health assessment and yield management.',
+        architecture:
+          'Built an end-to-end inference pipeline combining OpenCV preprocessing, a fine-tuned YOLO deep learning classifier in PyTorch, Pandas telemetry aggregation, and an interactive Streamlit web interface.',
+        decisions: [
+          'Trained and benchmarked a multi-class YOLO architecture capable of distinguishing 33 fine-grained rice varieties.',
+          'Implemented Top-5 probability confidence distributions rather than single-label guesses to improve agronomic transparency.',
+          'Supported both static high-resolution imagery and continuous video streams inside a single lightweight Streamlit dashboard.'
+        ],
+        outcome:
+          'Achieved 99.1% Top-1 classification accuracy on an independent test dataset while delivering real-time visual inference and exportable crop reports.',
+        stack: ['Python', 'YOLO', 'PyTorch', 'OpenCV', 'Streamlit', 'Pandas', 'Deep Learning']
+      },
+      jarvis: {
+        index: 'CASE STUDY 02 // FULL-STACK AI ORCHESTRATION',
+        title: 'JARVIS — Multi-LLM Personal AI Assistant',
+        role: 'Full-Stack AI Architect • Python, FastAPI, Pydantic, React, TypeScript, Tailwind CSS, SQLite',
+        problem:
+          'Relying on a single LLM vendor creates vendor lock-in, latency bottlenecks, and privacy trade-offs between frontier cloud models and local inference.',
+        architecture:
+          'Designed a decoupled client-server architecture with a typed React + TypeScript frontend communicating over REST APIs to a FastAPI + Pydantic backend backed by SQLite persistence.',
+        decisions: [
+          'Engineered a unified provider abstraction layer supporting OpenAI, Gemini, Claude, and local Ollama instances interchangeably.',
+          'Enforced strict request/response schema validation using Pydantic for reliable multi-turn state handling.',
+          'Structured SQLite relational tables to support persistent conversational memory and modular voice I/O expansion.'
+        ],
+        outcome:
+          'Delivered a responsive, extensible personal AI platform capable of routing prompts across 4+ LLM ecosystems without frontend code changes.',
+        stack: ['Python', 'FastAPI', 'Pydantic', 'React', 'TypeScript', 'Tailwind CSS', 'SQLite', 'REST APIs']
+      },
+      aerial: {
+        index: 'CASE STUDY 03 // EDGE COMPUTER VISION & UAV SYSTEMS',
+        title: 'Aerial Surveillance & Autonomous Drone Perception',
+        role: 'Computer Vision Researcher & Certified RPA Pilot • Deep Learning, Object Tracking, Flight Ops',
+        problem:
+          'Aerial video captured from unmanned aerial vehicles introduces rapid perspective shifts, scale variance, and altitude motion blur that degrade standard ground-level detectors.',
+        architecture:
+          'Investigated real-time onboard perception workflows combining deep learning object detection, multi-frame target tracking, and obstacle classification for UAV camera feeds.',
+        decisions: [
+          'Evaluated lightweight object detection architectures suited for low-latency inference on moving aerial video streams.',
+          'Studied environmental perception and obstacle classification pipelines to support autonomous drone navigation concepts.',
+          'Bridged theoretical computer vision models with practical flight constraints gained through certified RPA Drone Pilot operations.'
+        ],
+        outcome:
+          'Established a validated technical blueprint for real-time aerial target tracking and obstacle awareness grounded in real-world UAV flight operations.',
+        stack: ['Computer Vision', 'Deep Learning', 'Object Detection', 'Target Tracking', 'RPA Drone Operations']
+      }
+    };
+
+    function openCaseStudy(id) {
+      const study = caseStudies[id];
+      if (!study) return;
+
+      document.getElementById('cs-index').textContent = study.index;
+      document.getElementById('cs-title').textContent = study.title;
+      document.getElementById('cs-role').textContent = study.role;
+      document.getElementById('cs-problem').textContent = study.problem;
+      document.getElementById('cs-architecture').textContent = study.architecture;
+      document.getElementById('cs-outcome').textContent = study.outcome;
+
+      document.getElementById('cs-decisions').innerHTML = study.decisions
+        .map(
+          (item) =>
+            `<li class="flex items-start gap-2"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#D4AF37]"></span><span>${item}</span></li>`
+        )
+        .join('');
+
+      document.getElementById('cs-stack').innerHTML = study.stack
+        .map(
+          (tech) =>
+            `<span class="rounded-lg border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-[#E8EAED]">${tech}</span>`
+        )
+        .join('');
+
+      const modal = document.getElementById('case-study-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCaseStudy() {
+      const modal = document.getElementById('case-study-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('case-study-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'case-study-modal') closeCaseStudy();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCaseStudy();
+    });
+
+    // =========================================================================
+    // 2. TOAST & CLIPBOARD UTILITIES
+    // =========================================================================
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3000);
+    }
+
+    function copyText(value, feedback) {
+      try {
+        const el = document.createElement('textarea');
+        el.value = value;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+        showToast(feedback || 'Copied to clipboard');
+      } catch (err) {
+        showToast('Copy value: ' + value);
+      }
+    }
+
+    // =========================================================================
+    // 3. MOBILE MENU & RECRUITER INQUIRY COMPOSER
+    // =========================================================================
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    function buildRecruiterMessage() {
+      const name = document.getElementById('recruiter-name').value.trim() || 'Hiring Team';
+      const org = document.getElementById('recruiter-org').value.trim();
+      const role = document.getElementById('recruiter-role').value.trim() || 'AI / Full-Stack Opportunity';
+      const notes =
+        document.getElementById('recruiter-notes').value.trim() ||
+        'We reviewed your portfolio and would like to connect regarding an upcoming opportunity.';
+
+      const senderLabel = org ? `${name} (${org})` : name;
+      return {
+        subject: `[Opportunity] ${role} — ${senderLabel}`,
+        body: `Hi Mudit,\n\n${notes}\n\nBest regards,\n${senderLabel}`
+      };
+    }
+
+    document.getElementById('recruiter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const { subject, body } = buildRecruiterMessage();
+      showToast('Opening your default email client...');
+      window.location.href = `mailto:muditbillore@gmail.com?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`;
+    });
+
+    document.getElementById('copy-brief-btn').addEventListener('click', () => {
+      const { subject, body } = buildRecruiterMessage();
+      copyText(`Subject: ${subject}\n\n${body}`, 'Recruiter inquiry copied to clipboard');
+    });
+
+    // =========================================================================
+    // 4. TILT CARDS & SECTION REVEAL OBSERVER
+    // =========================================================================
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(1100px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(
+          x * 5
+        ).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    // =========================================================================
+    // 5. BESPOKE LUXURY ARCHITECTURAL 3D SCULPTURE (THREE.JS)
+    // =========================================================================
+    window.onload = function () {
+      try {
+        const canvas = document.getElementById('bg-canvas');
+        const renderer = new THREE.WebGLRenderer({
+          canvas,
+          antialias: true,
+          alpha: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x070709, 0.028);
+
+        const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.set(0, 0.25, 11.2);
+
+        // Studio Specular Lighting (Champagne Gold Key + Platinum Rim + Soft Fill)
+        const ambientLight = new THREE.AmbientLight(0xf5f4f0, 0.35);
+        scene.add(ambientLight);
+
+        const goldKeyLight = new THREE.PointLight(0xe5c158, 2.6, 35);
+        goldKeyLight.position.set(6, 5, 7);
+        scene.add(goldKeyLight);
+
+        const platinumRimLight = new THREE.DirectionalLight(0xe8eaed, 1.35);
+        platinumRimLight.position.set(-7, 6, -4);
+        scene.add(platinumRimLight);
+
+        const warmUnderLight = new THREE.PointLight(0xd4af37, 1.4, 28);
+        warmUnderLight.position.set(-4, -5, 5);
+        scene.add(warmUnderLight);
+
+        // Master Architectural Sculpture Group
+        const sculpture = new THREE.Group();
+        scene.add(sculpture);
+
+        function alignSculptureStage() {
+          if (window.innerWidth >= 1024) {
+            sculpture.position.x = 3.1;
+          } else {
+            sculpture.position.x = 0;
+          }
+        }
+        alignSculptureStage();
+
+        // 1. Translucent Frosted Obsidian Central Core
+        const coreGeo = new THREE.IcosahedronGeometry(1.75, 1);
+        const coreMat = new THREE.MeshPhysicalMaterial({
+          color: 0x0e1017,
+          emissive: 0x1a1508,
+          emissiveIntensity: 0.35,
+          metalness: 0.35,
+          roughness: 0.18,
+          transparent: true,
+          opacity: 0.88,
+          flatShading: true
+        });
+        const coreMesh = new THREE.Mesh(coreGeo, coreMat);
+        sculpture.add(coreMesh);
+
+        // Precision Champagne-Gold Facet Wireframe Cage around Core
+        const cageGeo = new THREE.IcosahedronGeometry(1.82, 1);
+        const cageMat = new THREE.MeshBasicMaterial({
+          color: 0xd4af37,
+          wireframe: true,
+          transparent: true,
+          opacity: 0.34
+        });
+        const cageMesh = new THREE.Mesh(cageGeo, cageMat);
+        sculpture.add(cageMesh);
+
+        // Inner Luminous Gold Heart
+        const innerHeart = new THREE.Mesh(
+          new THREE.OctahedronGeometry(0.75, 0),
+          new THREE.MeshStandardMaterial({
+            color: 0xe5c158,
+            emissive: 0xd4af37,
+            emissiveIntensity: 0.65,
+            metalness: 0.9,
+            roughness: 0.15
+          })
+        );
+        sculpture.add(innerHeart);
+
+        // 2. Brushed Champagne-Gold & Platinum Gyroscopic Rings
+        const gyroGroup = new THREE.Group();
+        sculpture.add(gyroGroup);
+
+        const goldMetalMat = new THREE.MeshStandardMaterial({
+          color: 0xd4af37,
+          emissive: 0x3b2e0a,
+          emissiveIntensity: 0.25,
+          metalness: 0.92,
+          roughness: 0.22
+        });
+
+        const platinumMetalMat = new THREE.MeshStandardMaterial({
+          color: 0xe8eaed,
+          metalness: 0.88,
+          roughness: 0.28
+        });
+
+        const ringOuter = new THREE.Mesh(new THREE.TorusGeometry(3.05, 0.022, 24, 160), goldMetalMat);
+        ringOuter.rotation.x = Math.PI * 0.38;
+        gyroGroup.add(ringOuter);
+
+        const ringMiddle = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.016, 24, 160), platinumMetalMat);
+        ringMiddle.rotation.y = Math.PI * 0.32;
+        ringMiddle.rotation.x = -Math.PI * 0.24;
+        gyroGroup.add(ringMiddle);
+
+        const ringInner = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.014, 24, 140), goldMetalMat);
+        ringInner.rotation.y = -Math.PI * 0.42;
+        gyroGroup.add(ringInner);
+
+        // 3. Orbital Telemetry Filaments & Precision Nodes
+        const nodeGroup = new THREE.Group();
+        sculpture.add(nodeGroup);
+
+        const nodeSphereGeo = new THREE.SphereGeometry(0.065, 16, 16);
+        const nodeMat = new THREE.MeshStandardMaterial({
+          color: 0xf5e6b3,
+          emissive: 0xd4af37,
+          emissiveIntensity: 0.75,
+          metalness: 0.8,
+          roughness: 0.2
+        });
+
+        const beaconA = new THREE.Mesh(nodeSphereGeo, nodeMat);
+        const beaconB = new THREE.Mesh(nodeSphereGeo, nodeMat);
+        nodeGroup.add(beaconA, beaconB);
+
+        // Subtle Architectural Meridian Filament Arc
+        const arcCurve = new THREE.EllipseCurve(0, 0, 3.45, 3.45, 0, Math.PI * 1.35, false, 0);
+        const arcPoints = arcCurve.getPoints(90).map((p) => new THREE.Vector3(p.x, p.y, 0));
+        const arcGeo = new THREE.BufferGeometry().setFromPoints(arcPoints);
+        const arcLine = new THREE.Line(
+          arcGeo,
+          new THREE.LineBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.28 })
+        );
+        arcLine.rotation.x = Math.PI * 0.25;
+        arcLine.rotation.y = Math.PI * 0.18;
+        sculpture.add(arcLine);
+
+        // 4. Floating Golden Constellation Field
+        const starCount = 320;
+        const starPositions = new Float32Array(starCount * 3);
+        const starColors = new Float32Array(starCount * 3);
+        const goldCol = new THREE.Color(0xd4af37);
+        const platinumCol = new THREE.Color(0xe8eaed);
+
+        for (let i = 0; i < starCount; i++) {
+          starPositions[i * 3] = (Math.random() - 0.5) * 26;
+          starPositions[i * 3 + 1] = (Math.random() - 0.5) * 20;
+          starPositions[i * 3 + 2] = (Math.random() - 0.5) * 16 - 2;
+
+          const c = Math.random() > 0.38 ? goldCol : platinumCol;
+          starColors[i * 3] = c.r;
+          starColors[i * 3 + 1] = c.g;
+          starColors[i * 3 + 2] = c.b;
+        }
+
+        const constellationGeo = new THREE.BufferGeometry();
+        constellationGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        constellationGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
+
+        const constellationMat = new THREE.PointsMaterial({
+          size: 0.055,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.65
+        });
+        const constellation = new THREE.Points(constellationGeo, constellationMat);
+        scene.add(constellation);
+
+        // =====================================================================
+        // CAMERA PERSPECTIVES & SCROLL-SYNCED CHOREOGRAPHY
+        // =====================================================================
+        let activeView = 'overview';
+        let isPaused = false;
+        let scrollRatio = 0;
+
+        const viewPresets = {
+          overview: { camZ: 11.2, camY: 0.25, scale: 1.0, ringSpread: 0.38 },
+          architecture: { camZ: 9.1, camY: 1.45, scale: 1.12, ringSpread: 0.54 },
+          telemetry: { camZ: 12.6, camY: -1.1, scale: 0.92, ringSpread: 0.18 }
+        };
+
+        document.querySelectorAll('.camera-view-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const view = btn.getAttribute('data-view');
+            if (!viewPresets[view]) return;
+            activeView = view;
+
+            document.querySelectorAll('.camera-view-btn').forEach((b) => {
+              b.classList.remove('active', 'bg-[#D4AF37]', 'text-[#070709]', 'font-semibold');
+              b.classList.add('text-[#9499A3]', 'font-medium');
+            });
+            btn.classList.add('active', 'bg-[#D4AF37]', 'text-[#070709]', 'font-semibold');
+            btn.classList.remove('text-[#9499A3]', 'font-medium');
+          });
+        });
+
+        const motionToggleBtn = document.getElementById('motion-toggle-btn');
+        motionToggleBtn.addEventListener('click', () => {
+          isPaused = !isPaused;
+          motionToggleBtn.textContent = isPaused ? 'Resume' : 'Pause';
+        });
+
+        // Smooth Mouse Parallax & Drag Orbit
+        let isDragging = false;
+        let lastX = 0;
+        let lastY = 0;
+        let dragRotY = 0;
+        let dragRotX = 0;
+        let targetPointerX = 0;
+        let targetPointerY = 0;
+        let currentPointerX = 0;
+        let currentPointerY = 0;
+
+        window.addEventListener('pointerdown', (e) => {
+          if (e.target === canvas) {
+            isDragging = true;
+            lastX = e.clientX;
+            lastY = e.clientY;
+          }
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          targetPointerX = (e.clientX / window.innerWidth) * 2 - 1;
+          targetPointerY = -(e.clientY / window.innerHeight) * 2 + 1;
+
+          if (isDragging) {
+            dragRotY += (e.clientX - lastX) * 0.0055;
+            dragRotX += (e.clientY - lastY) * 0.0055;
+            lastX = e.clientX;
+            lastY = e.clientY;
+          }
+        });
+
+        window.addEventListener('pointerup', () => {
+          isDragging = false;
+        });
+
+        window.addEventListener(
+          'scroll',
+          () => {
+            const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
+            scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          },
+          { passive: true }
+        );
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+          alignSculptureStage();
+        });
+
+        // 60fps Animation Loop with Damped Interpolation
+        let virtualTime = 0;
+        let prevTimestamp = performance.now();
+
+        function animate(now) {
+          requestAnimationFrame(animate);
+          const dt = Math.min(0.05, (now - prevTimestamp) / 1000);
+          prevTimestamp = now;
+
+          if (!isPaused) {
+            virtualTime += dt;
+          }
+
+          // Smooth pointer damping
+          currentPointerX += (targetPointerX - currentPointerX) * 0.05;
+          currentPointerY += (targetPointerY - currentPointerY) * 0.05;
+
+          const preset = viewPresets[activeView];
+
+          // Scroll-synchronized camera & geometry interpolation
+          const desiredCamZ = preset.camZ + Math.sin(scrollRatio * Math.PI) * 1.35;
+          const desiredCamY = preset.camY - scrollRatio * 1.15;
+          camera.position.z += (desiredCamZ - camera.position.z) * 0.045;
+          camera.position.y += (desiredCamY - camera.position.y) * 0.045;
+          camera.position.x += (currentPointerX * 0.45 - camera.position.x) * 0.045;
+          camera.lookAt(0, 0, 0);
+
+          const currentScale = sculpture.scale.x;
+          const nextScale = currentScale + (preset.scale - currentScale) * 0.05;
+          sculpture.scale.set(nextScale, nextScale, nextScale);
+
+          // Core & Gyroscopic Ring Motion
+          coreMesh.rotation.y = virtualTime * 0.14 + dragRotY + currentPointerX * 0.22 + scrollRatio * 1.4;
+          coreMesh.rotation.x = virtualTime * 0.09 + dragRotX + currentPointerY * 0.18;
+          cageMesh.rotation.copy(coreMesh.rotation);
+
+          innerHeart.rotation.y = -virtualTime * 0.28;
+          innerHeart.rotation.z = virtualTime * 0.18;
+
+          ringOuter.rotation.x += (Math.PI * (preset.ringSpread + scrollRatio * 0.14) - ringOuter.rotation.x) * 0.05;
+          ringOuter.rotation.z = virtualTime * 0.16;
+          ringMiddle.rotation.z = -virtualTime * 0.22;
+          ringInner.rotation.x = virtualTime * 0.19;
+
+          // Precision Orbital Nodes
+          const angleA = virtualTime * 0.85;
+          beaconA.position.set(
+            Math.cos(angleA) * 3.05,
+            Math.sin(angleA) * Math.sin(ringOuter.rotation.x) * 3.05,
+            Math.sin(angleA) * Math.cos(ringOuter.rotation.x) * 3.05
+          );
+
+          const angleB = -virtualTime * 0.65 + Math.PI * 0.5;
+          beaconB.position.set(
+            Math.cos(angleB) * 2.55,
+            Math.sin(angleB) * 2.55 * 0.7,
+            Math.sin(angleB) * 2.55 * 0.7
+          );
+
+          arcLine.rotation.z = virtualTime * 0.08 + scrollRatio * 0.8;
+
+          // Subtle Golden Constellation Drift
+          constellation.rotation.y = virtualTime * 0.02 + currentPointerX * 0.06;
+          constellation.rotation.x = currentPointerY * 0.04;
+
+          renderer.render(scene, camera);
+        }
+
+        requestAnimationFrame(animate);
+      } catch (err) {
+        console.error('WebGL initialization note:', err);
+      }
+    };
+  </script>
+</body>
+</html>
