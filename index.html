@@ -244,47 +244,6 @@
     </div>
   </header>
 
-  <!-- Minimalist Floating 3D Camera Perspective HUD Pill -->
-  <div
-    class="fixed bottom-5 left-1/2 z-30 flex -translate-x-1/2 items-center gap-1 rounded-full border border-[#D4AF37]/25 bg-[#0A0B0E]/85 p-1.5 shadow-2xl backdrop-blur-xl"
-    role="toolbar"
-    aria-label="3D Camera Perspective Controls"
-  >
-    <span class="hidden pl-3 pr-2 font-mono text-[10px] uppercase tracking-widest text-[#9499A3] sm:inline">
-      3D View
-    </span>
-    <button
-      type="button"
-      data-view="overview"
-      class="camera-view-btn active rounded-full bg-[#D4AF37] px-3.5 py-1.5 font-mono text-[11px] font-semibold text-[#070709] transition"
-    >
-      Overview
-    </button>
-    <button
-      type="button"
-      data-view="architecture"
-      class="camera-view-btn rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#9499A3] transition hover:text-[#F5F4F0]"
-    >
-      Architecture
-    </button>
-    <button
-      type="button"
-      data-view="telemetry"
-      class="camera-view-btn rounded-full px-3.5 py-1.5 font-mono text-[11px] font-medium text-[#9499A3] transition hover:text-[#F5F4F0]"
-    >
-      Telemetry
-    </button>
-    <div class="mx-1 h-4 w-px bg-white/10"></div>
-    <button
-      type="button"
-      id="motion-toggle-btn"
-      aria-label="Pause or resume 3D motion"
-      class="rounded-full px-3 py-1.5 font-mono text-[11px] text-[#E8EAED] transition hover:bg-white/[0.06] hover:text-[#E5C158]"
-    >
-      Pause
-    </button>
-  </div>
-
   <!-- Main Editorial Content Layer -->
   <main id="top" class="relative z-10">
     <!-- 1. HERO SECTION -->
@@ -332,10 +291,22 @@
           </a>
 
           <a
-            href="#contact"
-            class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0C0D12]/80 px-6 py-3.5 text-sm font-medium text-[#F5F4F0] backdrop-blur-md transition hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+            href="Mudit_Billore_Resume.pdf"
+            download="Mudit_Billore_Resume.pdf"
+            onclick="handleResumeDownload()"
+            class="inline-flex items-center gap-2.5 rounded-xl border border-[#D4AF37]/45 bg-[#0C0D12]/85 px-6 py-3.5 text-sm font-medium text-[#E5C158] backdrop-blur-md transition hover:border-[#E5C158] hover:bg-[#D4AF37]/10"
           >
-            <span>Recruiter Brief / Contact</span>
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Download Resume</span>
+          </a>
+
+          <a
+            href="#contact"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-[#0C0D12]/80 px-5 py-3.5 text-sm font-medium text-[#F5F4F0] backdrop-blur-md transition hover:border-[#D4AF37]/50 hover:text-[#E5C158]"
+          >
+            <span>Contact</span>
           </a>
 
           <div class="flex items-center gap-2 pl-1">
@@ -797,10 +768,25 @@
               Initiate a Conversation
             </h2>
             <p class="mt-4 text-sm leading-relaxed text-[#9499A3] sm:text-base">
-              Available for AI/ML engineering internships, full-stack AI development roles, and applied computer vision opportunities. Reach out directly or dispatch an inquiry using the recruiter brief composer.
+              Available for AI/ML engineering internships, full-stack AI development roles, and applied computer vision opportunities. Reach out directly, download my resume PDF, or dispatch an inquiry using the recruiter brief composer.
             </p>
 
-            <div class="mt-8 space-y-3.5">
+            <!-- Direct Download Resume CTA in Contact Section -->
+            <div class="mt-6">
+              <a
+                href="Mudit_Billore_Resume.pdf"
+                download="Mudit_Billore_Resume.pdf"
+                onclick="handleResumeDownload()"
+                class="inline-flex items-center gap-2.5 rounded-xl border border-[#D4AF37]/45 bg-[#D4AF37]/10 px-5 py-3 text-xs font-semibold tracking-wide text-[#E5C158] transition hover:border-[#E5C158] hover:bg-[#D4AF37]/20"
+              >
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                </svg>
+                <span>Download Resume (PDF)</span>
+              </a>
+            </div>
+
+            <div class="mt-6 space-y-3.5">
               <!-- Email Row -->
               <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#070709]/80 px-4 py-3.5">
                 <div>
@@ -1164,66 +1150,60 @@
       }
     }
 
+    function handleResumeDownload() {
+      showToast('Downloading Mudit_Billore_Resume.pdf...');
+    }
+
     // =========================================================================
-    // 3. MOBILE MENU & RECRUITER INQUIRY COMPOSER
+    // 3. MOBILE MENU, RECRUITER INQUIRY COMPOSER & SCROLL REVEAL
     // =========================================================================
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
-    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
-    });
-
-    function buildRecruiterMessage() {
-      const name = document.getElementById('recruiter-name').value.trim() || 'Hiring Team';
-      const org = document.getElementById('recruiter-org').value.trim();
-      const role = document.getElementById('recruiter-role').value.trim() || 'AI / Full-Stack Opportunity';
-      const notes =
-        document.getElementById('recruiter-notes').value.trim() ||
-        'We reviewed your portfolio and would like to connect regarding an upcoming opportunity.';
-
-      const senderLabel = org ? `${name} (${org})` : name;
-      return {
-        subject: `[Opportunity] ${role} — ${senderLabel}`,
-        body: `Hi Mudit,\n\n${notes}\n\nBest regards,\n${senderLabel}`
-      };
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
     }
 
-    document.getElementById('recruiter-form').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const { subject, body } = buildRecruiterMessage();
-      showToast('Opening your default email client...');
-      window.location.href = `mailto:muditbillore@gmail.com?subject=${encodeURIComponent(
-        subject
-      )}&body=${encodeURIComponent(body)}`;
-    });
+    const recruiterForm = document.getElementById('recruiter-form');
+    const copyBriefBtn = document.getElementById('copy-brief-btn');
 
-    document.getElementById('copy-brief-btn').addEventListener('click', () => {
-      const { subject, body } = buildRecruiterMessage();
-      copyText(`Subject: ${subject}\n\n${body}`, 'Recruiter inquiry copied to clipboard');
-    });
+    function buildInquiryMessage() {
+      const name = (document.getElementById('recruiter-name')?.value || '').trim();
+      const org = (document.getElementById('recruiter-org')?.value || '').trim();
+      const role = (document.getElementById('recruiter-role')?.value || '').trim();
+      const notes = (document.getElementById('recruiter-notes')?.value || '').trim();
+      const sender = org ? `${name} (${org})` : name || 'Recruiter';
+      return `Hello Mudit,\n\n${notes}\n\nRole / Opportunity: ${role || 'Engineering Opportunity'}\nBest regards,\n${sender}`;
+    }
 
-    // =========================================================================
-    // 4. TILT CARDS & SECTION REVEAL OBSERVER
-    // =========================================================================
-    document.querySelectorAll('.tilt-card').forEach((card) => {
-      card.addEventListener('mousemove', (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(1100px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(
-          x * 5
-        ).toFixed(2)}deg) translateY(-4px)`;
+    if (recruiterForm) {
+      recruiterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const role = (document.getElementById('recruiter-role')?.value || 'Engineering Opportunity').trim();
+        const subject = encodeURIComponent(`Opportunity Inquiry — ${role}`);
+        const body = encodeURIComponent(buildInquiryMessage());
+        window.location.href = `mailto:muditbillore@gmail.com?subject=${subject}&body=${body}`;
+        showToast('Opening email client with pre-formatted inquiry...');
       });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-      });
-    });
+    }
 
+    if (copyBriefBtn) {
+      copyBriefBtn.addEventListener('click', () => {
+        copyText(buildInquiryMessage(), 'Recruiter inquiry copied to clipboard');
+      });
+    }
+
+    // Section scroll reveal observer
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) entry.target.classList.add('visible');
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
         });
       },
       { threshold: 0.1 }
@@ -1231,268 +1211,215 @@
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
     // =========================================================================
-    // 5. BESPOKE LUXURY ARCHITECTURAL 3D SCULPTURE (THREE.JS)
+    // 4. PRECISION THREE.JS ARCHITECTURAL 3D SCULPTURE
     // =========================================================================
-    window.onload = function () {
+    window.addEventListener('load', () => {
+      const canvas = document.getElementById('bg-canvas');
+      if (!canvas || typeof THREE === 'undefined') return;
+
       try {
-        const canvas = document.getElementById('bg-canvas');
+        const scene = new THREE.Scene();
+        scene.fog = new THREE.FogExp2(0x070709, 0.032);
+
+        const camera = new THREE.PerspectiveCamera(
+          45,
+          window.innerWidth / window.innerHeight,
+          0.1,
+          100
+        );
+        camera.position.set(0, 0.25, 11.2);
+
         const renderer = new THREE.WebGLRenderer({
           canvas,
           antialias: true,
           alpha: true,
           powerPreference: 'high-performance'
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
         renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 
-        const scene = new THREE.Scene();
-        scene.fog = new THREE.FogExp2(0x070709, 0.028);
+        // Architectural Group positioned slightly right on wide screens
+        const sculptureGroup = new THREE.Group();
+        sculptureGroup.position.x = window.innerWidth >= 1024 ? 2.4 : 0;
+        scene.add(sculptureGroup);
 
-        const camera = new THREE.PerspectiveCamera(46, window.innerWidth / window.innerHeight, 0.1, 100);
-        camera.position.set(0, 0.25, 11.2);
-
-        // Studio Specular Lighting (Champagne Gold Key + Platinum Rim + Soft Fill)
-        const ambientLight = new THREE.AmbientLight(0xf5f4f0, 0.35);
+        // Lighting: Warm Champagne Gold & Cool Platinum Rim Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.55);
         scene.add(ambientLight);
 
-        const goldKeyLight = new THREE.PointLight(0xe5c158, 2.6, 35);
+        const goldKeyLight = new THREE.PointLight(0xd4af37, 2.4, 30);
         goldKeyLight.position.set(6, 5, 7);
         scene.add(goldKeyLight);
 
-        const platinumRimLight = new THREE.DirectionalLight(0xe8eaed, 1.35);
-        platinumRimLight.position.set(-7, 6, -4);
+        const platinumRimLight = new THREE.PointLight(0xe8eaed, 1.4, 30);
+        platinumRimLight.position.set(-7, -4, 5);
         scene.add(platinumRimLight);
 
-        const warmUnderLight = new THREE.PointLight(0xd4af37, 1.4, 28);
-        warmUnderLight.position.set(-4, -5, 5);
-        scene.add(warmUnderLight);
-
-        // Master Architectural Sculpture Group
-        const sculpture = new THREE.Group();
-        scene.add(sculpture);
-
-        function alignSculptureStage() {
-          if (window.innerWidth >= 1024) {
-            sculpture.position.x = 3.1;
-          } else {
-            sculpture.position.x = 0;
-          }
-        }
-        alignSculptureStage();
-
-        // 1. Translucent Frosted Obsidian Central Core
-        const coreGeo = new THREE.IcosahedronGeometry(1.75, 1);
+        // Frosted Obsidian Core Icosahedron
+        const coreGeo = new THREE.IcosahedronGeometry(1.85, 1);
         const coreMat = new THREE.MeshPhysicalMaterial({
-          color: 0x0e1017,
-          emissive: 0x1a1508,
-          emissiveIntensity: 0.35,
-          metalness: 0.35,
-          roughness: 0.18,
+          color: 0x101218,
+          metalness: 0.75,
+          roughness: 0.25,
           transparent: true,
-          opacity: 0.88,
-          flatShading: true
+          opacity: 0.88
         });
         const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-        sculpture.add(coreMesh);
+        sculptureGroup.add(coreMesh);
 
-        // Precision Champagne-Gold Facet Wireframe Cage around Core
-        const cageGeo = new THREE.IcosahedronGeometry(1.82, 1);
-        const cageMat = new THREE.MeshBasicMaterial({
+        // Champagne-Gold Facet Wireframe Cage
+        const cageGeo = new THREE.WireframeGeometry(new THREE.IcosahedronGeometry(1.92, 1));
+        const cageMat = new THREE.LineBasicMaterial({
           color: 0xd4af37,
-          wireframe: true,
           transparent: true,
-          opacity: 0.34
+          opacity: 0.55
         });
-        const cageMesh = new THREE.Mesh(cageGeo, cageMat);
-        sculpture.add(cageMesh);
+        const cageMesh = new THREE.LineSegments(cageGeo, cageMat);
+        sculptureGroup.add(cageMesh);
 
-        // Inner Luminous Gold Heart
-        const innerHeart = new THREE.Mesh(
-          new THREE.OctahedronGeometry(0.75, 0),
+        // Inner Luminous Gold Octahedron Heart
+        const heartGeo = new THREE.OctahedronGeometry(0.78, 0);
+        const heartMat = new THREE.MeshStandardMaterial({
+          color: 0xe5c158,
+          emissive: 0xd4af37,
+          emissiveIntensity: 0.45,
+          metalness: 0.85,
+          roughness: 0.2,
+          wireframe: true
+        });
+        const innerHeart = new THREE.Mesh(heartGeo, heartMat);
+        sculptureGroup.add(innerHeart);
+
+        // Precision Gyroscopic Orbital Rings
+        const ringOuter = new THREE.Mesh(
+          new THREE.TorusGeometry(3.2, 0.016, 16, 120),
           new THREE.MeshStandardMaterial({
-            color: 0xe5c158,
-            emissive: 0xd4af37,
-            emissiveIntensity: 0.65,
+            color: 0xd4af37,
             metalness: 0.9,
-            roughness: 0.15
+            roughness: 0.2,
+            transparent: true,
+            opacity: 0.72
           })
         );
-        sculpture.add(innerHeart);
-
-        // 2. Brushed Champagne-Gold & Platinum Gyroscopic Rings
-        const gyroGroup = new THREE.Group();
-        sculpture.add(gyroGroup);
-
-        const goldMetalMat = new THREE.MeshStandardMaterial({
-          color: 0xd4af37,
-          emissive: 0x3b2e0a,
-          emissiveIntensity: 0.25,
-          metalness: 0.92,
-          roughness: 0.22
-        });
-
-        const platinumMetalMat = new THREE.MeshStandardMaterial({
-          color: 0xe8eaed,
-          metalness: 0.88,
-          roughness: 0.28
-        });
-
-        const ringOuter = new THREE.Mesh(new THREE.TorusGeometry(3.05, 0.022, 24, 160), goldMetalMat);
         ringOuter.rotation.x = Math.PI * 0.38;
-        gyroGroup.add(ringOuter);
+        sculptureGroup.add(ringOuter);
 
-        const ringMiddle = new THREE.Mesh(new THREE.TorusGeometry(2.55, 0.016, 24, 160), platinumMetalMat);
+        const ringMiddle = new THREE.Mesh(
+          new THREE.TorusGeometry(2.65, 0.012, 16, 100),
+          new THREE.MeshStandardMaterial({
+            color: 0xe8eaed,
+            metalness: 0.85,
+            roughness: 0.25,
+            transparent: true,
+            opacity: 0.42
+          })
+        );
         ringMiddle.rotation.y = Math.PI * 0.32;
-        ringMiddle.rotation.x = -Math.PI * 0.24;
-        gyroGroup.add(ringMiddle);
+        sculptureGroup.add(ringMiddle);
 
-        const ringInner = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.014, 24, 140), goldMetalMat);
-        ringInner.rotation.y = -Math.PI * 0.42;
-        gyroGroup.add(ringInner);
+        const ringInner = new THREE.Mesh(
+          new THREE.TorusGeometry(2.25, 0.01, 16, 90),
+          new THREE.MeshStandardMaterial({
+            color: 0xe5c158,
+            metalness: 0.9,
+            roughness: 0.2,
+            transparent: true,
+            opacity: 0.5
+          })
+        );
+        ringInner.rotation.x = -Math.PI * 0.28;
+        sculptureGroup.add(ringInner);
 
-        // 3. Orbital Telemetry Filaments & Precision Nodes
-        const nodeGroup = new THREE.Group();
-        sculpture.add(nodeGroup);
-
-        const nodeSphereGeo = new THREE.SphereGeometry(0.065, 16, 16);
+        // Orbiting Telemetry Nodes
+        const nodeGeo = new THREE.SphereGeometry(0.055, 16, 16);
         const nodeMat = new THREE.MeshStandardMaterial({
           color: 0xf5e6b3,
           emissive: 0xd4af37,
-          emissiveIntensity: 0.75,
-          metalness: 0.8,
-          roughness: 0.2
+          emissiveIntensity: 0.8
         });
-
-        const beaconA = new THREE.Mesh(nodeSphereGeo, nodeMat);
-        const beaconB = new THREE.Mesh(nodeSphereGeo, nodeMat);
-        nodeGroup.add(beaconA, beaconB);
-
-        // Subtle Architectural Meridian Filament Arc
-        const arcCurve = new THREE.EllipseCurve(0, 0, 3.45, 3.45, 0, Math.PI * 1.35, false, 0);
-        const arcPoints = arcCurve.getPoints(90).map((p) => new THREE.Vector3(p.x, p.y, 0));
-        const arcGeo = new THREE.BufferGeometry().setFromPoints(arcPoints);
-        const arcLine = new THREE.Line(
-          arcGeo,
-          new THREE.LineBasicMaterial({ color: 0xd4af37, transparent: true, opacity: 0.28 })
-        );
-        arcLine.rotation.x = Math.PI * 0.25;
-        arcLine.rotation.y = Math.PI * 0.18;
-        sculpture.add(arcLine);
-
-        // 4. Floating Golden Constellation Field
-        const starCount = 320;
-        const starPositions = new Float32Array(starCount * 3);
-        const starColors = new Float32Array(starCount * 3);
-        const goldCol = new THREE.Color(0xd4af37);
-        const platinumCol = new THREE.Color(0xe8eaed);
-
-        for (let i = 0; i < starCount; i++) {
-          starPositions[i * 3] = (Math.random() - 0.5) * 26;
-          starPositions[i * 3 + 1] = (Math.random() - 0.5) * 20;
-          starPositions[i * 3 + 2] = (Math.random() - 0.5) * 16 - 2;
-
-          const c = Math.random() > 0.38 ? goldCol : platinumCol;
-          starColors[i * 3] = c.r;
-          starColors[i * 3 + 1] = c.g;
-          starColors[i * 3 + 2] = c.b;
+        const orbitalNodes = [];
+        for (let i = 0; i < 6; i++) {
+          const node = new THREE.Mesh(nodeGeo, nodeMat);
+          sculptureGroup.add(node);
+          orbitalNodes.push({
+            mesh: node,
+            radius: 2.65 + (i % 3) * 0.32,
+            speed: 0.35 + i * 0.08,
+            phase: (i * Math.PI) / 3,
+            tilt: (i % 2 === 0 ? 1 : -1) * 0.45
+          });
         }
 
-        const constellationGeo = new THREE.BufferGeometry();
-        constellationGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-        constellationGeo.setAttribute('color', new THREE.BufferAttribute(starColors, 3));
-
-        const constellationMat = new THREE.PointsMaterial({
-          size: 0.055,
-          vertexColors: true,
+        // Subtle Ambient Dust Particle Field
+        const particleCount = 260;
+        const positions = new Float32Array(particleCount * 3);
+        for (let i = 0; i < particleCount * 3; i += 3) {
+          positions[i] = (Math.random() - 0.5) * 26;
+          positions[i + 1] = (Math.random() - 0.5) * 18;
+          positions[i + 2] = (Math.random() - 0.5) * 18;
+        }
+        const particlesGeo = new THREE.BufferGeometry();
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const particlesMat = new THREE.PointsMaterial({
+          color: 0xd4af37,
+          size: 0.045,
           transparent: true,
-          opacity: 0.65
+          opacity: 0.42
         });
-        const constellation = new THREE.Points(constellationGeo, constellationMat);
-        scene.add(constellation);
+        const particleField = new THREE.Points(particlesGeo, particlesMat);
+        scene.add(particleField);
 
         // =====================================================================
-        // CAMERA PERSPECTIVES & SCROLL-SYNCED CHOREOGRAPHY
+        // SCROLL-SYNCED CHOREOGRAPHY & INTERACTIVE MOTION
         // =====================================================================
-        let activeView = 'overview';
-        let isPaused = false;
         let scrollRatio = 0;
-
-        const viewPresets = {
-          overview: { camZ: 11.2, camY: 0.25, scale: 1.0, ringSpread: 0.38 },
-          architecture: { camZ: 9.1, camY: 1.45, scale: 1.12, ringSpread: 0.54 },
-          telemetry: { camZ: 12.6, camY: -1.1, scale: 0.92, ringSpread: 0.18 }
-        };
-
-        document.querySelectorAll('.camera-view-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const view = btn.getAttribute('data-view');
-            if (!viewPresets[view]) return;
-            activeView = view;
-
-            document.querySelectorAll('.camera-view-btn').forEach((b) => {
-              b.classList.remove('active', 'bg-[#D4AF37]', 'text-[#070709]', 'font-semibold');
-              b.classList.add('text-[#9499A3]', 'font-medium');
-            });
-            btn.classList.add('active', 'bg-[#D4AF37]', 'text-[#070709]', 'font-semibold');
-            btn.classList.remove('text-[#9499A3]', 'font-medium');
-          });
-        });
-
-        const motionToggleBtn = document.getElementById('motion-toggle-btn');
-        motionToggleBtn.addEventListener('click', () => {
-          isPaused = !isPaused;
-          motionToggleBtn.textContent = isPaused ? 'Resume' : 'Pause';
-        });
-
-        // Smooth Mouse Parallax & Drag Orbit
-        let isDragging = false;
-        let lastX = 0;
-        let lastY = 0;
-        let dragRotY = 0;
-        let dragRotX = 0;
         let targetPointerX = 0;
         let targetPointerY = 0;
         let currentPointerX = 0;
         let currentPointerY = 0;
+        let isDragging = false;
+        let prevPointerX = 0;
+        let prevPointerY = 0;
+        let dragRotX = 0;
+        let dragRotY = 0;
 
-        window.addEventListener('pointerdown', (e) => {
-          if (e.target === canvas) {
-            isDragging = true;
-            lastX = e.clientX;
-            lastY = e.clientY;
-          }
-        });
+        window.addEventListener(
+          'scroll',
+          () => {
+            const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+          },
+          { passive: true }
+        );
 
         window.addEventListener('pointermove', (e) => {
           targetPointerX = (e.clientX / window.innerWidth) * 2 - 1;
           targetPointerY = -(e.clientY / window.innerHeight) * 2 + 1;
 
           if (isDragging) {
-            dragRotY += (e.clientX - lastX) * 0.0055;
-            dragRotX += (e.clientY - lastY) * 0.0055;
-            lastX = e.clientX;
-            lastY = e.clientY;
+            dragRotY += (e.clientX - prevPointerX) * 0.006;
+            dragRotX += (e.clientY - prevPointerY) * 0.006;
+            prevPointerX = e.clientX;
+            prevPointerY = e.clientY;
           }
+        });
+
+        canvas.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          prevPointerX = e.clientX;
+          prevPointerY = e.clientY;
         });
 
         window.addEventListener('pointerup', () => {
           isDragging = false;
         });
 
-        window.addEventListener(
-          'scroll',
-          () => {
-            const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
-            scrollRatio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-          },
-          { passive: true }
-        );
-
         window.addEventListener('resize', () => {
           camera.aspect = window.innerWidth / window.innerHeight;
           camera.updateProjectionMatrix();
           renderer.setSize(window.innerWidth, window.innerHeight);
-          alignSculptureStage();
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          sculptureGroup.position.x = window.innerWidth >= 1024 ? 2.4 : 0;
         });
 
         // 60fps Animation Loop with Damped Interpolation
@@ -1503,28 +1430,19 @@
           requestAnimationFrame(animate);
           const dt = Math.min(0.05, (now - prevTimestamp) / 1000);
           prevTimestamp = now;
-
-          if (!isPaused) {
-            virtualTime += dt;
-          }
+          virtualTime += dt;
 
           // Smooth pointer damping
           currentPointerX += (targetPointerX - currentPointerX) * 0.05;
           currentPointerY += (targetPointerY - currentPointerY) * 0.05;
 
-          const preset = viewPresets[activeView];
-
           // Scroll-synchronized camera & geometry interpolation
-          const desiredCamZ = preset.camZ + Math.sin(scrollRatio * Math.PI) * 1.35;
-          const desiredCamY = preset.camY - scrollRatio * 1.15;
+          const desiredCamZ = 11.2 + Math.sin(scrollRatio * Math.PI) * 1.35;
+          const desiredCamY = 0.25 - scrollRatio * 1.15;
           camera.position.z += (desiredCamZ - camera.position.z) * 0.045;
           camera.position.y += (desiredCamY - camera.position.y) * 0.045;
           camera.position.x += (currentPointerX * 0.45 - camera.position.x) * 0.045;
           camera.lookAt(0, 0, 0);
-
-          const currentScale = sculpture.scale.x;
-          const nextScale = currentScale + (preset.scale - currentScale) * 0.05;
-          sculpture.scale.set(nextScale, nextScale, nextScale);
 
           // Core & Gyroscopic Ring Motion
           coreMesh.rotation.y = virtualTime * 0.14 + dragRotY + currentPointerX * 0.22 + scrollRatio * 1.4;
@@ -1534,40 +1452,30 @@
           innerHeart.rotation.y = -virtualTime * 0.28;
           innerHeart.rotation.z = virtualTime * 0.18;
 
-          ringOuter.rotation.x += (Math.PI * (preset.ringSpread + scrollRatio * 0.14) - ringOuter.rotation.x) * 0.05;
+          ringOuter.rotation.x += (Math.PI * (0.38 + scrollRatio * 0.14) - ringOuter.rotation.x) * 0.05;
           ringOuter.rotation.z = virtualTime * 0.16;
           ringMiddle.rotation.z = -virtualTime * 0.22;
           ringInner.rotation.x = virtualTime * 0.19;
 
-          // Precision Orbital Nodes
-          const angleA = virtualTime * 0.85;
-          beaconA.position.set(
-            Math.cos(angleA) * 3.05,
-            Math.sin(angleA) * Math.sin(ringOuter.rotation.x) * 3.05,
-            Math.sin(angleA) * Math.cos(ringOuter.rotation.x) * 3.05
-          );
+          // Update orbiting telemetry nodes
+          orbitalNodes.forEach((n) => {
+            const angle = virtualTime * n.speed + n.phase;
+            n.mesh.position.set(
+              Math.cos(angle) * n.radius,
+              Math.sin(angle * 0.8) * n.tilt,
+              Math.sin(angle) * n.radius
+            );
+          });
 
-          const angleB = -virtualTime * 0.65 + Math.PI * 0.5;
-          beaconB.position.set(
-            Math.cos(angleB) * 2.55,
-            Math.sin(angleB) * 2.55 * 0.7,
-            Math.sin(angleB) * 2.55 * 0.7
-          );
-
-          arcLine.rotation.z = virtualTime * 0.08 + scrollRatio * 0.8;
-
-          // Subtle Golden Constellation Drift
-          constellation.rotation.y = virtualTime * 0.02 + currentPointerX * 0.06;
-          constellation.rotation.x = currentPointerY * 0.04;
-
+          particleField.rotation.y = virtualTime * 0.025;
           renderer.render(scene, camera);
         }
 
-        requestAnimationFrame(animate);
+        animate(performance.now());
       } catch (err) {
-        console.error('WebGL initialization note:', err);
+        console.warn('3D scene fallback active:', err);
       }
-    };
+    });
   </script>
 </body>
 </html>
